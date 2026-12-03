@@ -1,47 +1,152 @@
-# 📦 SistemaInventario API
+<div align="center">
 
-![Status](https://img.shields.io/badge/Status-Activo-green?style=flat-square)
-![Platform](https://img.shields.io/badge/.NET-6.0-blue?style=flat-square&logo=dotnet)
-![DB](https://img.shields.io/badge/SQL_Server-Database-red?style=flat-square&logo=microsoftsqlserver)
+# ⚙️ SistemaInventario_API
 
-API REST minimalista para la gestión de productos y control de stock, desarrollada bajo estándares de arquitectura limpia.
+**API REST para la gestión de inventarios, stock y movimientos de almacén**
 
----
+![.NET 8](https://img.shields.io/badge/.NET_8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+![REST API](https://img.shields.io/badge/REST_API-009688?style=for-the-badge&logo=json&logoColor=white)
 
-## 🛠️ Stack Técnico
-* **Backend:** .NET 6 (Web API) con C#.
-* **Acceso a Datos:** Entity Framework Core (Code First).
-* **Base de Datos:** Microsoft SQL Server.
-* **Documentación:** Swagger UI (OpenAPI).
+[![Frontend](https://img.shields.io/badge/Frontend-Frontend__Inventario-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SebasR12/Frontend_Inventario)
+[![Autor](https://img.shields.io/badge/Autor-SebasR12-0A66C2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SebasR12)
 
----
-
-## 🏗️ Arquitectura (Simple & Escalable)
-El proyecto utiliza una estructura de **3 Capas** para separar responsabilidades:
-1. **Controllers:** Gestionan las rutas y peticiones externas.
-2. **Services:** Contienen la lógica de negocio (validaciones de stock).
-3. **Models & Data:** Definen las entidades y la persistencia en base de datos.
+</div>
 
 ---
 
-## ⚙️ Instalación Rápida
-1. Clonar: `git clone https://github.com/SebasR12/SistemaInventario_API.git`
-2. Configurar `DefaultConnection` en `appsettings.json`.
-3. Migrar DB: `dotnet ef database update`
-4. Correr: `dotnet run`
+> [!NOTE]
+> **SistemaInventario_API** es el backend del sistema de inventario. Expone endpoints REST desarrollados con **.NET 8** y **C#**, con persistencia en **SQL Server**, y es consumido por el cliente Blazor [Frontend_Inventario](https://github.com/SebasR12/Frontend_Inventario).
+
+## 📑 Tabla de contenido
+
+- [Características](#-características)
+- [Stack tecnológico](#️-stack-tecnológico)
+- [Requisitos previos](#-requisitos-previos)
+- [Instalación y ejecución](#-instalación-y-ejecución)
+- [Endpoints](#-endpoints)
+- [Estructura del proyecto](#️-estructura-del-proyecto)
+- [Repositorio relacionado](#-repositorio-relacionado)
+- [Autor](#-autor)
+
+## 🚀 Características
+
+- 📦 CRUD de productos
+- 📥 Registro de entradas y salidas de stock
+- 🗄️ Modelo relacional en SQL Server
+- 🔗 Comunicación mediante JSON con el frontend Blazor
+<!-- TODO: agrega aquí lo que realmente tenga tu API: autenticación JWT, validaciones, Swagger, categorías, proveedores, reportes, etc. -->
+
+## 🛠️ Stack tecnológico
+
+| Capa | Tecnología |
+| :--- | :--- |
+| **Framework** | ASP.NET Core Web API (.NET 8) |
+| **Lenguaje** | C# |
+| **Base de datos** | SQL Server |
+| **Acceso a datos** | <!-- TODO: Entity Framework Core / Dapper / ADO.NET --> |
+| **Documentación** | <!-- TODO: Swagger / OpenAPI, si lo usas --> |
+
+## ✅ Requisitos previos
+
+- [.NET SDK 8.0](https://dotnet.microsoft.com/download)
+- [SQL Server](https://www.microsoft.com/sql-server) (local, Express o remoto) y [SSMS](https://learn.microsoft.com/sql/ssms/) opcional
+- [Git](https://git-scm.com/)
+
+## ⚙️ Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/SebasR12/SistemaInventario_API.git
+cd SistemaInventario_API
+```
+
+### 2. Crear la base de datos
+
+<!-- TODO: elige lo que aplique a tu proyecto -->
+- Si usas migraciones de EF Core: `dotnet ef database update`
+- Si usas script SQL: ejecuta `Database/script.sql` en SSMS
+
+### 3. Configurar la cadena de conexión
+
+En `appsettings.json`:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost;Database=SistemaInventarioDB;Trusted_Connection=True;TrustServerCertificate=True"
+  }
+}
+```
+
+Ajusta el servidor y la autenticación según tu instancia de SQL Server.
+
+### 4. Ejecutar la API
+
+```bash
+dotnet restore
+dotnet run
+```
+
+> [!IMPORTANT]
+> Para que el frontend Blazor WebAssembly pueda consumir la API desde el navegador, habilita **CORS** en `Program.cs` con el origen donde corre el frontend.
+
+```csharp
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+        policy.WithOrigins("https://localhost:5001") // URL de tu frontend
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
+// ...
+app.UseCors("AllowFrontend");
+```
+
+## 📡 Endpoints
+
+<!-- TODO: reemplaza esta tabla con tus rutas reales -->
+
+| Método | Ruta | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/api/productos` | Lista los productos |
+| `GET` | `/api/productos/{id}` | Obtiene un producto por ID |
+| `POST` | `/api/productos` | Crea un producto |
+| `PUT` | `/api/productos/{id}` | Actualiza un producto |
+| `DELETE` | `/api/productos/{id}` | Elimina un producto |
+| `GET` | `/api/movimientos` | Lista los movimientos de stock |
+| `POST` | `/api/movimientos` | Registra una entrada o salida |
+
+## 🏗️ Estructura del proyecto
+
+<!-- TODO: ajusta a tus carpetas reales -->
+
+```text
+SistemaInventario_API/
+├── Controllers/   # Endpoints de la API
+├── Models/        # Entidades y DTOs
+├── Data/          # Contexto y acceso a la base de datos
+├── Services/      # Lógica de negocio
+└── Program.cs     # Punto de entrada y configuración
+```
+
+## 🔗 Repositorio relacionado
+
+Esta API es consumida por **[Frontend_Inventario](https://github.com/SebasR12/Frontend_Inventario)**, una SPA desarrollada con Blazor WebAssembly.
+
+## 👤 Autor
+
+**Sebastián Rodríguez Valverde** · [@SebasR12](https://github.com/SebasR12)
+
+Ingeniero Informático | Fullstack Developer (.NET, Blazor, Angular)
 
 ---
 
-## 🌐 Endpoints
-* `GET /api/productos` - Listado general.
-* `POST /api/productos` - Registro de nuevos items.
-* `POST /api/movimientos` - Control de entradas/salidas de stock.
+<div align="center">
 
----
+⭐ Si te resultó útil este proyecto, considera darle una estrella al repositorio.
 
-## 👨‍💻 Autor
-**Sebastián Rodríguez Valverde**
-*Ingeniero Informático en formación.*
-
----
-*Licencia MIT*
+</div>
